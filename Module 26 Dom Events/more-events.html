@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Events</title>
+</head>
+<body>
+    
+    <button id="btn-mouse">Miki mouse minie</button>
+    <input type="text" placeholder="Your Name" id="user-name">
+    <input type="text" placeholder="Your Email" id="user-email">
+
+
+    <script>
+        // document.getElementById('btn-mouse')
+        // .addEventListener('mouseenter', function(){
+        //     console.log('event triggerd');
+        // })
+        // ekhane mouse btn er upore nilei console e dekhabe event triggerd
+
+        // document.getElementById('btn-mouse')
+        // .addEventListener('mousemove', function(){
+        //     console.log('event triggerd');
+            
+        // })
+        // ekhane mouse btn er upore move koralei console e dekhabe event triggerd
+
+
+        // document.getElementById('btn-mouse')
+        // .addEventListener('mouseout', function(){
+        //     console.log('event triggerd');   
+        // })
+        // ekhane mouse btn er upore niye button theke shore ashlei console e dekhabe event triggerd
+
+        // document.getElementById('user-name')
+        // .addEventListener('focus', function(){
+        //     console.log('user about to write name')
+        // })
+        // ekhane mouse textbox er upore niye click krlei/focus krlei text box e border dekhabe ar console e blbe user about to write name
+
+        // document.getElementById('user-email')
+        // .addEventListener('focus', function(){
+        //     console.log('user about to write email')
+        // })
+        // ekhane mouse textbox er upore niye click krlei/focus krlei text box e border dekhabe ar console e blbe user about to write email
+
+
+
+        // document.getElementById('user-name')
+        // .addEventListener('blur', function(){
+        //     console.log('user done with name')
+        // })
+        // ekhane mouse textbox theke beriye baire click krlei console e blbe user done with name
+
+
+        // document.getElementById('user-email')
+        // .addEventListener('blur', function(){
+        //     console.log('user done with email')
+        // })
+        // ekhane mouse textbox theke beriye baire click krlei console e blbe user done with email
+
+        // abar keyboard e  koyta jinish hoy:
+        // document.getElementById('user-name')
+        // .addEventListener('keydown', function(){
+        //     console.log('user is typing')
+        // })
+        // ekhane user textbox e kisu likhlei console e blbe user is typing. event holo keydown
+        // abar ami kontake type kortesi, seta jodi paite chai tahle  oi je annonymous function er mddhe ekta parameter dibo.jeta ke normally 'event' ba "e" name e dae.jemon:
+
+        // document.getElementById('user-name')
+        // .addEventListener('keydown', function(event){
+        //     console.log('user is typing', event)
+        // })
+        // eta dile console e onek gula jinish dekhabe jemon:
+        // user is typing 
+        // KeyboardEvent {isTrusted: true, key: 'Backspace', code: 'Backspace', location: 0, ctrlKey: false, …} <--- emn dekhabe
+        // jekhane key dekhabe a, keycode dekhabe: 65 , location dekhabe 0 
+
+        // document.getElementById('user-name')
+        // .addEventListener('keydown', function(event){
+        //     console.log('user is typing', event.target)
+        // })
+        // overall input field jetar mddhe amra likhtesi setar purata man jodi pete chai ba jante chai event ta kothay hoise tahle console.log er mddhe event er por .target likhte hbe. tahle target hisebe pura input field ta amader ke diye dibe:  <input type="text" placeholder="Your Email" id="user-email"> <--- etake dekhabe
+
+        // ar input field jodi ami peye jai, tahle input field er mddhe value takeo peye jete parbo. er jnne amake target er pore value diye dite hobe, emn:
+
+        // document.getElementById('user-name')
+        // .addEventListener('keydown', function(event){
+        //     console.log('user is typing', event.target.value) // <---emn
+        // })
+        // eta dile amra text box e kisu type krle, jemon a likhle kisu dekhacche na, tokhn a dekhacche, c likhlam tokhn ab dekhacche, d likhlam tokhn abc dekhacche, ghotona ki???
+
+        // ghotona hocche amra jokhn key down kortesi tokhn kintu lekha hoynai, lekha hobe kokhn , lekha hobe amra jokhn ekhan theke chap dicchi chap deyar somoy kintu lekha hoynai, touch jokhn kortesi tokhn o pura lekha sesh hoynai, 
+        // lekha sesh hobe touch kore sesh hoye gele key up er shomoy. 
+        // amra onek khettre keydown use na kore amra jodi lekha ta pete chai tahle keydown er jaygay keyup debo, tahle ar emn somossa hobe na
+
+         document.getElementById('user-name')
+        .addEventListener('keyup', function(event){
+            console.log('user is typing', event.target.value) // <---emn
+        })
+
+        // amra down up egula bujhte parlam
+
+        // ei full jinish ta amra arekta mojar example diye kori
+        
+
+
+
+    </script>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="js/6-Explore more event type and Simple github like delete confirmation button.js"></script>
+</body>
+</html>

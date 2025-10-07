@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Events</title>
+</head>
+<body>
+    <h1>DOM Events</h1>
+
+    <!-- Option 1 for event handler -->
+    <button onclick="console.log(7)">Click Me</button>
+    <button onclick="console.log(63)">Another Button</button>
+    <button id="" onclick="console.log('i am clicked')">Third Button</button>
+    <input type="text">
+
+    <!-- event e jdi quotation er mddhe kisu lekha lage tahle double quotation baire use korte hbe, ar vetore console log korar belay ba onno kno karone jdi quotation use korte hoy tahle single quotation use korte hobe -->
+
+    <br>
+    <!-- option 2 for Click event handler -->
+     <button onclick="makeYellow()">Make Yellow</button>
+
+    <button onclick="makeRed()">Make Red</button>
+
+<!-- option - 3 get element by id and then set onclick to a function -->
+    <button id="btn-make-blue">Make Blue</button>
+
+    <button id="btn-make-purple">Make Purple</button>
+    
+    <!-- option - 4 addEventListner-->
+    <button id="btn-make-green">Make Green</button>
+    <button id="btn-make-gold">Make Gold</button>
+
+     <script>
+        // getElementById.addEventListner
+        // document.getElementById('btn-make-green').addEventListener('click', function makeGreen(){
+
+        // })
+        // add addEventListner er braket er mddhe mra 2ta jinish pathabo ekta hlo event type arekta hlo handler function
+
+        document.getElementById('btn-make-green').addEventListener('click', function makeGreen(){
+            document.body.style.backgroundColor= 'green'
+        })
+
+        document.getElementById('btn-make-gold').addEventListener('click',function(){
+            document.body.style.backgroundColor='goldenrod'
+        }  )
+      </script>
+
+    
+
+    <script src="js/1-events.js"></script>
+    <script src="js/2-Add onclick handler directly or via javascript.js"></script>
+    <script src="js/3-Different Ways to use a addEventListner on a button.js"></script>
+</body>
+</html>

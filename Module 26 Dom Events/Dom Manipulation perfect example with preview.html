@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation - বাংলা টিউটোরিয়াল</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Nirmala UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        header {
+            background: #2575fc;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .explanation {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .demo {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background: #f5f9ff;
+            border-radius: 10px;
+        }
+        
+        h2 {
+            color: #2575fc;
+            margin: 20px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2575fc;
+        }
+        
+        h3 {
+            color: #2575fc;
+            margin: 15px 0 10px;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+        
+        .interactive-demo {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+        }
+        
+        .demo-element {
+            padding: 15px;
+            margin: 15px 0;
+            background: #e8f4fc;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        button {
+            padding: 12px 20px;
+            background: #2575fc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: #1a60d0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .highlight {
+            background: #ffeaa7;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .created-element {
+            margin: 10px 0;
+            padding: 10px;
+            background: #e8f6ef;
+            border-radius: 6px;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .example-output {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .visual-preview {
+            background: white;
+            border: 2px solid #2575fc;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            min-height: 100px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f5f9ff;
+            color: #2575fc;
+            font-weight: bold;
+        }
+        
+        .user-interaction {
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .animation-demo {
+            width: 100px;
+            height: 100px;
+            background: #ff9999;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        
+        .form-validation {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .form-validation input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .ajax-demo {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .user-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .dynamic-content {
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #6f42c1;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DOM Manipulation</h1>
+            <p class="subtitle">বাংলা টিউটোরিয়াল</p>
+        </header>
+        
+        <div class="content">
+            <div class="explanation">
+                <h2>DOM ম্যানিপুলেশন কি?</h2>
+                <p>DOM (Document Object Model) হলো ওয়েব পেজের একটি প্রোগ্রামিং ইন্টারফেস যা HTML এবং XML ডকুমেন্টকে একটি ট্রি স্ট্রাকচার হিসেবে রিপ্রেজেন্ট করে। DOM ম্যানিপুলেশন মানে হলো JavaScript ব্যবহার করে এই ট্রি স্ট্রাকচারের বিভিন্ন অংশ পরিবর্তন করা, নতুন এলিমেন্ট যোগ করা বা বিদ্যমান এলিমেন্ট মুছে ফেলা।</p>
+                
+                <h2>১. এলিমেন্ট সিলেক্ট করা (Selecting Elements)</h2>
+                
+                <h3>getElementById() মেথড</h3>
+                <div class="code-example">// ID ব্যবহার করে এলিমেন্ট সিলেক্ট করা
+let heading = document.getElementById("main-heading");</div>
+                <p><span class="highlight">getElementById()</span> মেথড ব্যবহার করে আমরা HTML ডকুমেন্ট থেকে একটি নির্দিষ্ট ID (এখানে "main-heading")を持つ এলিমেন্ট সিলেক্ট করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>এই মেথডটি ID "main-heading"を持つ এলিমেন্টটি রিটার্ন করবে।</p>
+                </div>
+                
+                <h3>getElementsByClassName() মেথড</h3>
+                <div class="code-example">// Class ব্যবহার করে একাধিক এলিমেন্ট সিলেক্ট করা
+let paragraphs = document.getElementsByClassName("text");</div>
+                <p><span class="highlight">getElementsByClassName()</span> মেথড ব্যবহার করে আমরা একটি নির্দিষ্ট class (এখানে "text")を持つ সকল এলিমেন্ট সিলেক্ট করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>এই মেথডটি একটি HTMLCollection রিটার্ন করে যাতে "text" classを持つ সকল এলিমেন্ট থাকবে।</p>
+                </div>
+                
+                <h3>querySelectorAll() মেথড</h3>
+                <div class="code-example">// CSS সিলেক্টর ব্যবহার করে এলিমেন্ট সিলেক্ট করা
+let buttons = document.querySelectorAll("button");</div>
+                <p><span class="highlight">querySelectorAll()</span> মেথড ব্যবহার করে আমরা CSS সিলেক্টরের মতো করে এলিমেন্ট সিলেক্ট করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>এই মেথডটি একটি NodeList রিটার্ন করে যাতে পেজের সকল button এলিমেন্ট থাকবে।</p>
+                </div>
+                
+                <h2>২. নতুন এলিমেন্ট তৈরি করা (Creating New Elements)</h2>
+                <div class="code-example">// নতুন div এলিমেন্ট তৈরি করা
+let newElement = document.createElement("div");
+newElement.textContent = "এটি একটি নতুন এলিমেন্ট";
+newElement.classList.add("highlight");</div>
+                <p><span class="highlight">createElement()</span> মেথড ব্যবহার করে আমরা নতুন HTML এলিমেন্ট তৈরি করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>একটি নতুন div এলিমেন্ট তৈরি হবে যার কনটেন্ট "এটি একটি নতুন এলিমেন্ট" এবং এতে "highlight" class যোগ করা হবে।</p>
+                </div>
+                
+                <h2>৩. DOM-এ এলিমেন্ট যোগ করা (Adding to DOM)</h2>
+                <div class="code-example">// তৈরি করা এলিমেন্টটি DOM-এ যোগ করা
+document.body.appendChild(newElement);</div>
+                <p><span class="highlight">appendChild()</span> মেথড ব্যবহার করে আমরা তৈরি করা নতুন এলিমেন্টটি DOM-তে যোগ করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>নতুন এলিমেন্টটি body এলিমেন্টের শেষে যোগ হবে।</p>
+                </div>
+                
+                <h2>৪. স্টাইল পরিবর্তন করা (Changing Styles)</h2>
+                <div class="code-example">// এলিমেন্টের স্টাইল পরিবর্তন করা
+heading.style.color = "blue";</div>
+                <p>এলিমেন্টের <span class="highlight">style</span> প্রপার্টি ব্যবহার করে আমরা সরাসরি CSS স্টাইল পরিবর্তন করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>heading এলিমেন্টের টেক্সটের রং নীল হয়ে যাবে।</p>
+                </div>
+                
+                <h2>৫. কনটেন্ট পরিবর্তন করা (Changing Content)</h2>
+                <div class="code-example">// এলিমেন্টের কনটেন্ট পরিবর্তন করা
+heading.textContent = "DOM ম্যানিপুলেশন শেখা";</div>
+                <p><span class="highlight">textContent</span> প্রপার্টি ব্যবহার করে আমরা একটি এলিমেন্টের টেক্সট কনটেন্ট পরিবর্তন করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>heading এলিমেন্টের টেক্সট পরিবর্তন হয়ে "DOM ম্যানিপুলেশন শেখা" হয়ে যাবে।</p>
+                </div>
+                
+                <h2>DOM ম্যানিপুলেশনের ব্যবহার</h2>
+                
+                <h3>১. ডাইনামিক কনটেন্ট তৈরি করতে পারি</h3>
+                <div class="code-example">// ডাইনামিকভাবে নতুন কনটেন্ট তৈরি করা
+let dynamicDiv = document.createElement("div");
+dynamicDiv.innerHTML = "এই কনটেন্টটি ডাইনামিকভাবে তৈরি করা হয়েছে";
+dynamicDiv.className = "dynamic-content";
+document.getElementById("container").appendChild(dynamicDiv);</div>
+                <p><span class="highlight">createElement()</span> এবং <span class="highlight">appendChild()</span> ব্যবহার করে আমরা পৃষ্ঠায় ডাইনামিক কনটেন্ট তৈরি করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>পৃষ্ঠায় একটি নতুন ডিভ এলিমেন্ট যোগ হবে যাতে নির্দিষ্ট কনটেন্ট থাকবে।</p>
+                </div>
+                
+                <h3>২. ইউজার ইন্টারঅ্যাকশন হ্যান্ডল করতে পারি</h3>
+                <div class="code-example">// ইউজার ইন্টারঅ্যাকশন হ্যান্ডল করা
+document.getElementById("myButton").addEventListener("click", function() {
+    alert("বাটন ক্লিক করা হয়েছে!");
+});</div>
+                <p><span class="highlight">addEventListener()</span> ব্যবহার করে আমরা বিভিন্ন ইউজার ইন্টারঅ্যাকশন (ক্লিক, কি-প্রেস, etc.) হ্যান্ডল করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>বাটন ক্লিক করলে একটি অ্যালার্ট বার্তা দেখাবে।</p>
+                </div>
+                
+                <h3>৩. এনিমেশন তৈরি করতে পারি</h3>
+                <div class="code-example">// DOM ম্যানিপুলেশন দিয়ে এনিমেশন তৈরি করা
+let box = document.getElementById("animated-box");
+let position = 0;
+setInterval(() => {
+    position += 5;
+    box.style.left = position + "px";
+}, 100);</div>
+                <p>DOM এলিমেন্টের <span class="highlight">style</span> প্রপার্টি পরিবর্তন করে আমরা এনিমেশন তৈরি করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>একটি বক্স ডান দিকে移动 করতে থাকবে।</p>
+                </div>
+                
+                <h3>৪. ফর্ম ভ্যালিডেশন করতে পারি</h3>
+                <div class="code-example">// ফর্ম ভ্যালিডেশন
+document.getElementById("myForm").addEventListener("submit", function(event) {
+    let email = document.getElementById("email").value;
+    if (!email.includes("@")) {
+        event.preventDefault();
+        document.getElementById("error").textContent = "সঠিক ইমেইল দিন";
+    }
+});</div>
+                <p>ফর্ম সাবমিট ইভেন্ট হ্যান্ডল করে আমরা ভ্যালিডেশন চেক করতে পারি এবং এরর মেসেজ দেখাতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>ইমেইল ভুল হলে এরর মেসেজ দেখাবে এবং ফর্ম সাবমিট হবে না।</p>
+                </div>
+                
+                <h3>৫. এজ্যাক্স এর মাধ্যমে ডেটা লোড করতে পারি</h3>
+                <div class="code-example">// Fetch API দিয়ে ডেটা লোড করা
+fetch('https://jsonplaceholder.typicode.com/users')
+    .then(response => response.json())
+    .then(data => {
+        data.forEach(user => {
+            let userElement = document.createElement("div");
+            userElement.textContent = user.name;
+            document.getElementById("users").appendChild(userElement);
+        });
+    });</div>
+                <p><span class="highlight">fetch()</span> API ব্যবহার করে আমরা সার্ভার থেকে ডেটা লোড করে DOM-এ display করতে পারি।</p>
+                <div class="example-output">
+                    <h4>আউটপুট:</h4>
+                    <p>সার্ভার থেকে用户 ডেটা লোড করে পৃষ্ঠায় display করা হবে।</p>
+                </div>
+            </div>
+            
+            <div class="demo">
+                <h2>ভিজুয়াল প্রিভিউ</h2>
+                
+                <div class="visual-preview">
+                    <h3 id="main-heading">DOM ম্যানিপুলেশন ডেমো</h3>
+                    <p class="text">এই প্যারাগ্রাফটি .text ক্লাসを持つ।</p>
+                    <p class="text">এই আরেকটি প্যারাগ্রাফ .text ক্লাসを持つ。</p>
+                    <div id="output-area">
+                        <p>এখানে আউটপুট দেখানো হবে</p>
+                    </div>
+                </div>
+                
+                <h2>ইন্টারেক্টিভ ডেমো</h2>
+                <p>নিচের বাটনগুলো ব্যবহার করে আপনি DOM ম্যানিপুলেশন সরাসরি দেখতে পারেন:</p>
+                
+                <div class="interactive-demo">
+                    <h3>এলিমেন্ট সিলেক্ট করা</h3>
+                    <div class="button-group">
+                        <button onclick="selectById()">getElementById()</button>
+                        <button onclick="selectByClass()">getElementsByClassName()</button>
+                        <button onclick="selectByQuery()">querySelectorAll()</button>
+                    </div>
+                    
+                    <h3>নতুন এলিমেন্ট তৈরি ও যোগ করা</h3>
+                    <div class="button-group">
+                        <button onclick="createNewElement()">createElement()</button>
+                        <button onclick="appendNewElement()">appendChild()</button>
+                    </div>
+                    
+                    <h3>স্টাইল ও কনটেন্ট পরিবর্তন</h3>
+                    <div class="button-group">
+                        <button onclick="changeStyle()">style পরিবর্তন</button>
+                        <button onclick="changeContent()">textContent পরিবর্তন</button>
+                    </div>
+                    
+                    <div id="element-container">
+                        <!-- নতুন এলিমেন্টগুলো এখানে যোগ হবে -->
+                    </div>
+                    
+                    <h3>ডাইনামিক কনটেন্ট তৈরি</h3>
+                    <div class="button-group">
+                        <button onclick="createDynamicContent()">ডাইনামিক কনটেন্ট তৈরি করুন</button>
+                        <button onclick="clearDynamicContent()">কনটেন্ট সরান</button>
+                    </div>
+                    <div id="dynamic-content-container"></div>
+                    
+                    <h3>ইউজার ইন্টারঅ্যাকশন</h3>
+                    <div class="user-interaction">
+                        <p>নিচের বাটনে ক্লিক করুন এবং দেখুন কী happens</p>
+                        <button id="interaction-button">আমাকে ক্লিক করুন</button>
+                        <p id="interaction-output"></p>
+                    </div>
+                    
+                    <h3>এনিমেশন</h3>
+                    <div class="animation-demo" id="animated-box">
+                        এনিমেশন
+                    </div>
+                    <div class="button-group">
+                        <button onclick="startAnimation()">এনিমেশন শুরু করুন</button>
+                        <button onclick="stopAnimation()">এনিমেশন বন্ধ করুন</button>
+                    </div>
+                    
+                    <h3>ফর্ম ভ্যালিডেশন</h3>
+                    <div class="form-validation">
+                        <form id="validation-form">
+                            <input type="text" id="email-input" placeholder="আপনার ইমেইল ঠিকানা">
+                            <div id="email-error" class="error"></div>
+                            <button type="submit">জমা দিন</button>
+                        </form>
+                    </div>
+                    
+                    <h3>এজ্যাক্স ডেটা লোডিং</h3>
+                    <div class="ajax-demo">
+                        <button onclick="loadData()">ডেটা লোড করুন</button>
+                        <div id="user-data"></div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button onclick="resetDemo()">রিসেট করুন</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>DOM ম্যানিপুলেশন শিখুন এবং ইন্টারেক্টিভ ওয়েবসাইট তৈরি করুন</p>
+        </footer>
+    </div>
+
+    <script>
+        // ইন্টারেক্টিভ ডেমোর জন্য ফাংশনগুলো
+        let createdElement = null;
+        let animationInterval;
+        
+        // এলিমেন্ট সিলেক্ট করা
+        function selectById() {
+            let heading = document.getElementById("main-heading");
+            document.getElementById("output-area").innerHTML = 
+                `<p>getElementById() দিয়ে সিলেক্ট করা হয়েছে: <strong>${heading.textContent}</strong></p>`;
+            heading.style.backgroundColor = "#ffeaa7";
+            setTimeout(() => { heading.style.backgroundColor = "transparent"; }, 1000);
+        }
+        
+        function selectByClass() {
+            let paragraphs = document.getElementsByClassName("text");
+            let output = `<p>getElementsByClassName() দিয়ে ${paragraphs.length}টি এলিমেন্ট সিলেক্ট করা হয়েছে:</p>`;
+            
+            for (let i = 0; i < paragraphs.length; i++) {
+                paragraphs[i].style.backgroundColor = "#ffeaa7";
+                output += `<p>${paragraphs[i].textContent}</p>`;
+            }
+            
+            document.getElementById("output-area").innerHTML = output;
+            setTimeout(() => {
+                for (let i = 0; i < paragraphs.length; i++) {
+                    paragraphs[i].style.backgroundColor = "transparent";
+                }
+            }, 1000);
+        }
+        
+        function selectByQuery() {
+            let buttons = document.querySelectorAll("button");
+            document.getElementById("output-area").innerHTML = 
+                `<p>querySelectorAll() দিয়ে ${buttons.length}টি বাটন সিলেক্ট করা হয়েছে</p>`;
+        }
+        
+        // নতুন এলিমেন্ট তৈরি ও যোগ করা
+        function createNewElement() {
+            createdElement = document.createElement("div");
+            createdElement.textContent = "নতুন এলিমেন্ট তৈরি হয়েছে: " + new Date().toLocaleTimeString();
+            createdElement.classList.add("created-element");
+            document.getElementById("output-area").innerHTML = 
+                `<p>createElement() দিয়ে একটি নতুন div এলিমেন্ট তৈরি করা হয়েছে। এখন appendChild() বাটন ক্লিক করে এটি DOM-এ যোগ করুন।</p>`;
+            document.getElementById("output-area").appendChild(createdElement);
+        }
+        
+        function appendNewElement() {
+            if (createdElement) {
+                document.getElementById("element-container").appendChild(createdElement);
+                document.getElementById("output-area").innerHTML += 
+                    `<p>appendChild() দিয়ে নতুন এলিমেন্টটি DOM-এ যোগ করা হয়েছে।</p>`;
+                createdElement = null;
+            } else {
+                document.getElementById("output-area").innerHTML = 
+                    `<p>প্রথমে createElement() বাটন ক্লিক করে একটি নতুন এলিমেন্ট তৈরি করুন।</p>`;
+            }
+        }
+        
+        // স্টাইল ও কনটেন্ট পরিবর্তন
+        function changeStyle() {
+            let heading = document.getElementById("main-heading");
+            let colors = ["#ff9999", "#99ff99", "#9999ff", "#ffff99", "#ff99ff"];
+            let randomColor = colors[Math.floor(Math.random() * colors.length)];
+            heading.style.backgroundColor = randomColor;
+            document.getElementById("output-area").innerHTML = 
+                `<p>স্টাইল পরিবর্তন করা হয়েছে: ব্যাকগ্রাউন্ড কালার - ${randomColor}</p>`;
+        }
+        
+        function changeContent() {
+            let heading = document.getElementById("main-heading");
+            let contents = [
+                "DOM ম্যানিপুলেশন শেখা খুবই মজার!",
+                "JavaScript দিয়ে ওয়েবপেজকে ডাইনামিক করা যায়",
+                "আপনি এখন DOM এর বিভিন্ন মেথড শিখছেন",
+                "বাটন ক্লিক করে বিভিন্ন একশন নেওয়া যায়"
+            ];
+            let randomContent = contents[Math.floor(Math.random() * contents.length)];
+            heading.textContent = randomContent;
+            document.getElementById("output-area").innerHTML = 
+                `<p>কনটেন্ট পরিবর্তন করা হয়েছে: <strong>${randomContent}</strong></p>`;
+        }
+        
+        // ডাইনামিক কনটেন্ট তৈরি
+        function createDynamicContent() {
+            let container = document.getElementById("dynamic-content-container");
+            let newContent = document.createElement("div");
+            newContent.className = "dynamic-content";
+            newContent.innerHTML = `
+                <h4>ডাইনামিক কনটেন্ট</h4>
+                <p>এই কনটেন্টটি JavaScript দিয়ে ডাইনামিকভাবে তৈরি করা হয়েছে।</p>
+                <p>বর্তমান সময়: ${new Date().toLocaleTimeString()}</p>
+            `;
+            container.appendChild(newContent);
+        }
+        
+        function clearDynamicContent() {
+            document.getElementById("dynamic-content-container").innerHTML = "";
+        }
+        
+        // ইউজার ইন্টারঅ্যাকশন
+        document.getElementById("interaction-button").addEventListener("click", function() {
+            let outputElement = document.getElementById("interaction-output");
+            outputElement.textContent = "আপনি বাটনটি ক্লিক করেছেন! " + new Date().toLocaleTimeString();
+            outputElement.style.color = "green";
+        });
+        
+        // এনিমেশন
+        function startAnimation() {
+            let box = document.getElementById("animated-box");
+            let position = 0;
+            let direction = 1;
+            
+            clearInterval(animationInterval);
+            animationInterval = setInterval(() => {
+                position += (5 * direction);
+                if (position > 200) direction = -1;
+                if (position < 0) direction = 1;
+                box.style.transform = `translateX(${position}px)`;
+            }, 50);
+        }
+        
+        function stopAnimation() {
+            clearInterval(animationInterval);
+        }
+        
+        // ফর্ম ভ্যালিডেশন
+        document.getElementById("validation-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let email = document.getElementById("email-input").value;
+            let errorElement = document.getElementById("email-error");
+            
+            if (!email.includes("@")) {
+                errorElement.textContent = "দয়া করে একটি সঠিক ইমেইল ঠিকানা লিখুন";
+            } else {
+                errorElement.textContent = "";
+                alert("ফর্ম সফলভাবে জমা দেওয়া হয়েছে!");
+                document.getElementById("validation-form").reset();
+            }
+        });
+        
+        // এজ্যাক্স ডেটা লোডিং
+        function loadData() {
+            let userDataContainer = document.getElementById("user-data");
+            userDataContainer.innerHTML = "<p>ডেটা লোড হচ্ছে...</p>";
+            
+            // JSONPlaceholder API থেকে ডেটা fetch করা
+            fetch('https://jsonplaceholder.typicode.com/users')
+                .then(response => response.json())
+                .then(data => {
+                    userDataContainer.innerHTML = "";
+                    data.slice(0, 3).forEach(user => {
+                        let userCard = document.createElement("div");
+                        userCard.className = "user-card";
+                        userCard.innerHTML = `
+                            <h4>${user.name}</h4>
+                            <p>ইমেইল: ${user.email}</p>
+                            <p>কোম্পানি: ${user.company.name}</p>
+                        `;
+                        userDataContainer.appendChild(userCard);
+                    });
+                })
+                .catch(error => {
+                    userDataContainer.innerHTML = "<p>ডেটা লোড করতে সমস্যা হয়েছে।</p>";
+                });
+        }
+        
+        // রিসেট ফাংশন
+        function resetDemo() {
+            document.getElementById("main-heading").textContent = "DOM ম্যানিপুলেশন ডেমো";
+            document.getElementById("main-heading").style.backgroundColor = "transparent";
+            document.getElementById("output-area").innerHTML = "<p>এখানে আউটপুট দেখানো হবে</p>";
+            document.getElementById("element-container").innerHTML = "";
+            document.getElementById("dynamic-content-container").innerHTML = "";
+            document.getElementById("interaction-output").textContent = "";
+            stopAnimation();
+            document.getElementById("animated-box").style.transform = "translateX(0)";
+            document.getElementById("email-error").textContent = "";
+            document.getElementById("validation-form").reset();
+            document.getElementById("user-data").innerHTML = "";
+            createdElement = null;
+            
+            let paragraphs = document.getElementsByClassName("text");
+            for (let i = 0; i < paragraphs.length; i++) {
+                paragraphs[i].style.backgroundColor = "transparent";
+            }
+        }
+        
+        // পৃষ্ঠা লোড হওয়ার পর কিছু DOM ম্যানিপুলেশন উদাহরণ
+        document.addEventListener("DOMContentLoaded", function() {
+            // নতুন এলিমেন্ট তৈরি করে DOM-এ যোগ করা
+            let newElement = document.createElement("div");
+            newElement.textContent = "এই এলিমেন্টটি JavaScript দিয়ে তৈরি করা হয়েছে এবং DOM-এ যোগ করা হয়েছে।";
+            newElement.classList.add("created-element");
+            document.getElementById("element-container").appendChild(newElement);
+            
+            // ডাইনামিক কনটেন্ট উদাহরণ
+            let initialContent = document.createElement("div");
+            initialContent.className = "dynamic-content";
+            initialContent.innerHTML = "<p>পৃষ্ঠা লোড হওয়ার পর এই কনটেন্টটি স্বয়ংক্রিয়ভাবে যোগ করা হয়েছে।</p>";
+            document.getElementById("dynamic-content-container").appendChild(initialContent);
+        });
+    </script>
+</body>
+</html>
